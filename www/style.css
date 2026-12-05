@@ -1,0 +1,361 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #17233c;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --muted: #78839a;
+  --accent: #5368e8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(119, 139, 255, 0.18), transparent 56%),
+    #f5f7fb;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(100%, 520px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(32px + env(safe-area-inset-top)) 22px
+    calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.page-header {
+  padding: 5px 4px 27px;
+  text-align: center;
+}
+
+.brand-mark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 18px;
+  place-items: center;
+  border-radius: 16px;
+  color: #fff;
+  background: linear-gradient(145deg, #7182f4, #4a5edb);
+  box-shadow: 0 8px 18px rgba(83, 104, 232, 0.24);
+  font-size: 23px;
+  font-weight: 750;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #8791a6;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.45px;
+}
+
+.page-header h1 {
+  margin: 9px 0 7px;
+  font-size: clamp(27px, 7vw, 33px);
+  letter-spacing: -1.2px;
+}
+
+.intro {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.calculator-card {
+  padding: 25px 22px 22px;
+  border: 1px solid rgba(226, 231, 242, 0.9);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 16px 45px rgba(36, 53, 91, 0.08);
+}
+
+.section-heading,
+.result-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-heading {
+  margin-bottom: 23px;
+}
+
+.section-heading h2,
+.result-topline h2 {
+  margin: 6px 0 0;
+  font-size: 19px;
+  letter-spacing: -0.45px;
+}
+
+.step-indicator {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border-radius: 12px;
+  color: #6474db;
+  background: #f0f2ff;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.field-group {
+  margin-bottom: 17px;
+}
+
+.field-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #34415b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.field-group label span {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap input {
+  width: 100%;
+  height: 54px;
+  padding: 0 54px 0 15px;
+  border: 1px solid #e4e8f1;
+  border-radius: 13px;
+  outline: none;
+  color: #17233c;
+  background: #fbfcfe;
+  font-size: 16px;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.input-wrap input::placeholder {
+  color: #b1b8c6;
+}
+
+.input-wrap input:focus {
+  border-color: #7e8cef;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(83, 104, 232, 0.12);
+}
+
+.unit {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  color: #8b95a9;
+  font-size: 13px;
+  font-weight: 650;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.form-error {
+  margin: -2px 0 13px;
+  color: #bd3947;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.calculate-button {
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 21px;
+  border: 0;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(105deg, #6376ef, #4e61da);
+  box-shadow: 0 8px 16px rgba(83, 104, 232, 0.22);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.calculate-button:active {
+  box-shadow: 0 4px 10px rgba(83, 104, 232, 0.2);
+  transform: translateY(1px);
+}
+
+.calculate-button:focus-visible {
+  outline: 3px solid rgba(83, 104, 232, 0.3);
+  outline-offset: 3px;
+}
+
+.calculate-button span {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.result-card {
+  margin-top: 23px;
+  padding: 20px 17px 17px;
+  border: 1px solid #e9ebf5;
+  border-radius: 17px;
+  background: #fafbff;
+  animation: result-in 220ms ease-out;
+}
+
+.result-card[hidden],
+.form-error[hidden] {
+  display: none;
+}
+
+.category-badge {
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.category-badge.underweight {
+  color: #4270bd;
+  border-color: #d7e5fb;
+  background: #eaf2ff;
+}
+
+.category-badge.normal {
+  color: #27805e;
+  border-color: #ccebdc;
+  background: #e7f7ef;
+}
+
+.category-badge.overweight {
+  color: #a76b16;
+  border-color: #f3dfb9;
+  background: #fff4df;
+}
+
+.category-badge.obese {
+  color: #b84d53;
+  border-color: #f3d2d3;
+  background: #ffeded;
+}
+
+.bmi-score {
+  margin: 16px 0 18px;
+  color: #26375c;
+  font-size: 46px;
+  font-weight: 760;
+  letter-spacing: -2.2px;
+  line-height: 1;
+}
+
+.bmi-score span {
+  margin-left: 5px;
+  color: #8993a8;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+
+.result-divider {
+  height: 1px;
+  background: #e9ecf4;
+}
+
+.tip-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.tip-icon {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  color: #6678e7;
+  background: #e9ecff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tip-heading h3 {
+  margin: 0;
+  color: #34415b;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.health-tip {
+  margin: 7px 0 0 26px;
+  color: #758097;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.page-footer {
+  margin-top: auto;
+  padding: 22px 8px 0;
+  text-align: center;
+}
+
+.page-footer p {
+  margin: 0;
+  color: #919bad;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+@keyframes result-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 480px) {
+  .app-shell {
+    justify-content: center;
+  }
+
+  .page-footer {
+    margin-top: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

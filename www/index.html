@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    >
+    <meta name="theme-color" content="#f5f7fb">
+    <meta
+      name="description"
+      content="A simple BMI calculator to help you understand your body mass index."
+    >
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <div class="brand-mark" aria-hidden="true">B</div>
+        <p class="eyebrow">YOUR WELLNESS SNAPSHOT</p>
+        <h1>BMI Calculator</h1>
+        <p class="intro">A quick way to check your body mass index.</p>
+      </header>
+
+      <section class="calculator-card" aria-labelledby="calculator-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">LET'S GET STARTED</p>
+            <h2 id="calculator-title">Your measurements</h2>
+          </div>
+          <span class="step-indicator" aria-hidden="true">01</span>
+        </div>
+
+        <form id="bmi-form" novalidate>
+          <div class="field-group">
+            <label for="weight">Weight <span>(kg)</span></label>
+            <div class="input-wrap">
+              <input
+                id="weight"
+                name="weight"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="any"
+                placeholder="e.g. 68.5"
+                autocomplete="off"
+                required
+              >
+              <span class="unit" aria-hidden="true">kg</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="height">Height <span>(cm)</span></label>
+            <div class="input-wrap">
+              <input
+                id="height"
+                name="height"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="any"
+                placeholder="e.g. 172"
+                autocomplete="off"
+                required
+              >
+              <span class="unit" aria-hidden="true">cm</span>
+            </div>
+          </div>
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <button class="calculate-button" type="submit">
+            Calculate my BMI
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <section
+          id="result-card"
+          class="result-card"
+          aria-labelledby="result-heading"
+          aria-live="polite"
+          hidden
+        >
+          <div class="result-topline">
+            <div>
+              <p class="eyebrow">YOUR RESULT</p>
+              <h2 id="result-heading">Your BMI</h2>
+            </div>
+            <span id="category-badge" class="category-badge"></span>
+          </div>
+          <p id="bmi-score" class="bmi-score"></p>
+          <div class="result-divider"></div>
+          <div class="tip-heading">
+            <span class="tip-icon" aria-hidden="true">i</span>
+            <h3>A gentle reminder</h3>
+          </div>
+          <p id="health-tip" class="health-tip"></p>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        <p>BMI is a general screening measure, not a diagnosis. For personal health advice, talk with a healthcare professional.</p>
+      </footer>
+    </main>
+  </body>
+</html>
